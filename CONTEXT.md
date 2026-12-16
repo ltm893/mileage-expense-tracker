@@ -1,8 +1,8 @@
-# CONTEXT.md — mileage-expense-tracker-893
+# CONTEXT.md — mileage-expense-tracker
 # Read this first at the start of every session.
 
 ## What this repo is
-Standalone, forkable mileage and expense tracker. Deploy your own AWS backend against any Cognito User Pool — no dependency on cognito-s3-stack-893 required, but compatible with it. iOS app display name: **MilesExpenses**.
+Standalone, forkable mileage and expense tracker. Deploy your own AWS backend against any Cognito User Pool — no dependency on aws-cdk-cognito-s3-base required, but compatible with it. iOS app display name: **MilesExpenses**.
 
 ## Architecture decisions
 - **Auth**: Raw URLSession + Cognito SRP — no Amplify SDK anywhere
@@ -10,10 +10,10 @@ Standalone, forkable mileage and expense tracker. Deploy your own AWS backend ag
 - **idPrefix**: Drives all resource names — derived from `base_outputs.json` public_bucket OR set via `ID_PREFIX` env var override
 - **Idempotent deploy**: `deploy.sh` checks for existing Cognito app client and API Gateway before CDK runs — never recreates stateful resources
 - **CDK import pattern**: When resources exist, CDK imports them via ID (`fromRestApiAttributes`, direct client ID reference) — no recreation risk
-- **Standalone**: Not nested inside cognito-s3-stack-893
+- **Standalone**: Not nested inside aws-cdk-cognito-s3-base
 
 ## Repo family
-Full map: [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893#repo-family). This repo can share that user pool. It deploys and runs on its own when given any Cognito user pool.
+Full map: [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base#repo-family). This repo can share that user pool. It deploys and runs on its own when given any Cognito user pool.
 
 ## Deploy modes
 ### Option A — Standalone (any Cognito User Pool)
@@ -24,9 +24,9 @@ AWS_REGION=us-east-1 \
   ./backend/scripts/deploy.sh
 ```
 
-### Option B — With cognito-s3-stack-893
+### Option B — With aws-cdk-cognito-s3-base
 ```bash
-BASE_OUTPUTS_PATH=/path/to/cognito-s3-stack-893/base_outputs.json \
+BASE_OUTPUTS_PATH=/path/to/aws-cdk-cognito-s3-base/base_outputs.json \
   ./backend/scripts/deploy.sh
 ```
 
@@ -138,7 +138,7 @@ Old tables and bucket retained. Migration is a future task.
 
 ## For forkers
 1. Clone this repo
-2. Run `deploy.sh` with either Option A (your own pool) or Option B (cognito-s3-stack-893)
+2. Run `deploy.sh` with either Option A (your own pool) or Option B (aws-cdk-cognito-s3-base)
 3. Open `ios/MileageTracker893/MileageTracker893.xcodeproj`
 4. Drag `met_outputs.json` into Xcode target (Copy if needed + target membership)
 5. Create Cognito user via aws CLI

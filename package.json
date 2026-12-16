@@ -1,5 +1,5 @@
 {
-  "name": "mileage-expense-tracker-893",
+  "name": "mileage-expense-tracker",
   "version": "1.0.0",
   "description": "CDK stack for the mileage & expense tracker app (met893)",
   "scripts": {

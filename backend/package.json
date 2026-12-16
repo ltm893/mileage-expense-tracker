@@ -1,7 +1,7 @@
 {
   "name": "mileage-expense-tracker-backend",
   "version": "1.0.0",
-  "description": "Mileage Expense Tracker — standalone CDK add-on for cognito-s3-stack-893",
+  "description": "Mileage Expense Tracker — standalone CDK add-on for aws-cdk-cognito-s3-base",
   "scripts": {
     "build":  "tsc",
     "deploy": "npx cdk deploy",

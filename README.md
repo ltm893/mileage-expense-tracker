@@ -1,6 +1,6 @@
-# mileage-expense-tracker-893
+# mileage-expense-tracker
 
-A standalone, forkable mileage and expense tracker. Deploy your own AWS backend, build the iOS app against it. No dependency on any other repo required — but compatible with [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893) if you want a shared auth base.
+A standalone, forkable mileage and expense tracker. Deploy your own AWS backend, build the iOS app against it. No dependency on any other repo required — but compatible with [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base) if you want a shared auth base.
 
 iOS app name: **MilesExpenses**. Built with SwiftUI + raw Cognito auth (no Amplify).
 
@@ -36,7 +36,7 @@ All resource names are prefixed with `{id}` — no hardcoded names, no same-acco
 ## Prerequisites
 
 - AWS CLI configured (`aws configure`)
-- AWS CDK bootstrapped once in that account and region. Steps: [Bootstrap CDK](https://github.com/ltm893/cognito-s3-stack-893#bootstrap-cdk)
+- AWS CDK bootstrapped once in that account and region. Steps: [Bootstrap CDK](https://github.com/ltm893/aws-cdk-cognito-s3-base#bootstrap-cdk)
 - Node.js 20+
 
 ## Deploy backend
@@ -44,8 +44,8 @@ All resource names are prefixed with `{id}` — no hardcoded names, no same-acco
 ### Option A — Standalone (bring your own Cognito User Pool)
 
 ```bash
-git clone https://github.com/ltm893/mileage-expense-tracker-893.git
-cd mileage-expense-tracker-893/backend
+git clone https://github.com/ltm893/mileage-expense-tracker.git
+cd mileage-expense-tracker/backend
 chmod +x scripts/deploy.sh
 
 ID_PREFIX=yourname \
@@ -56,14 +56,14 @@ AWS_REGION=us-east-1 \
 
 Use any existing Cognito User Pool. The deploy script will create a new App Client on that pool — idempotent, safe to rerun.
 
-### Option B — With cognito-s3-stack-893 base stack
+### Option B — With aws-cdk-cognito-s3-base
 
 ```bash
-git clone https://github.com/ltm893/mileage-expense-tracker-893.git
-cd mileage-expense-tracker-893/backend
+git clone https://github.com/ltm893/mileage-expense-tracker.git
+cd mileage-expense-tracker/backend
 chmod +x scripts/deploy.sh
 
-BASE_OUTPUTS_PATH=/path/to/cognito-s3-stack-893/base_outputs.json \
+BASE_OUTPUTS_PATH=/path/to/aws-cdk-cognito-s3-base/base_outputs.json \
   ./scripts/deploy.sh
 ```
 
@@ -143,7 +143,7 @@ All endpoints require `Authorization: <Cognito ID token>`.
 ## Structure
 
 ```
-mileage-expense-tracker-893/
+mileage-expense-tracker/
 ├── backend/
 │   ├── bin/app.ts              ← CDK entry — supports env var overrides + base_outputs.json
 │   ├── lib/met-stack.ts        ← CDK stack — imports existing API GW + app client, never recreates

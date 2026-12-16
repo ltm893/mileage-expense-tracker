@@ -10,8 +10,8 @@
 #   - S3 receipts bucket: CDK-managed with RETAIN policy (data never lost)
 #   - Identity Pool:      CDK-managed (stateless, safe to update)
 #
-# Usage (standard — base pool from cognito-s3-stack-893):
-#   BASE_OUTPUTS_PATH=/path/to/cognito-s3-stack-893/base_outputs.json ./scripts/deploy.sh
+# Usage (standard — base pool from aws-cdk-cognito-s3-base):
+#   BASE_OUTPUTS_PATH=/path/to/aws-cdk-cognito-s3-base/base_outputs.json ./scripts/deploy.sh
 #
 # Usage (override — point at any existing Cognito pool):
 #   BASE_OUTPUTS_PATH=/path/to/base_outputs.json \
@@ -28,7 +28,7 @@ REPO_ROOT="$(cd "${BACKEND_DIR}/.." && pwd)"
 
 echo ""
 echo "╔══════════════════════════════════════════════╗"
-echo "║   Mileage Expense Tracker — Backend Deploy   ║"
+echo "║ mileage-expense-tracker — Backend Deploy     ║"
 echo "╚══════════════════════════════════════════════╝"
 echo ""
 
@@ -45,7 +45,7 @@ else
     echo "  ❌ BASE_OUTPUTS_PATH is not set."
     echo "     Either provide it, or set ID_PREFIX, USER_POOL_ID, and AWS_REGION directly."
     echo "     Example (standard):"
-    echo "       BASE_OUTPUTS_PATH=/path/to/cognito-s3-stack-893/base_outputs.json ./scripts/deploy.sh"
+    echo "       BASE_OUTPUTS_PATH=/path/to/aws-cdk-cognito-s3-base/base_outputs.json ./scripts/deploy.sh"
     echo "     Example (override):"
     echo "       ID_PREFIX=your-prefix USER_POOL_ID=us-east-1_XXXXXXXXX AWS_REGION=us-east-1 ./scripts/deploy.sh"
     exit 1
