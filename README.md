@@ -1,6 +1,6 @@
 # mileage-expense-tracker
 
-A standalone, forkable mileage and expense tracker. Deploy your own AWS backend, build the iOS app against it. No dependency on any other repo required — but compatible with [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base) if you want a shared auth base.
+A standalone, forkable mileage and expense tracker. Deploy your own AWS backend, build the iOS app against it. No dependency on any other repo required — but compatible with [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base) if you want a shared auth base. The family map is in [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base#repo-family).
 
 iOS app name: **MilesExpenses**. Built with SwiftUI + raw Cognito auth (no Amplify).
 
